@@ -38,7 +38,7 @@ class AfterCronJob
     {
         $storageKey = $this->config->getStorageKey();
         $serviceInvoicesTable = $this->serviceInvoicesRepo->tableName();
-        $storage = new \WHMCSExpert\Addon\Storage($storageKey);
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($storageKey);
         $dataAtual = Timestamp::currentTimestamp();
         // caso não exista valor para initial_date inicia define data que garanta a execução da rotina
         $initialDate = (!empty($storage->get('initial_date'))) ? $storage->get('initial_date') : '1970-01-01 00:00:00';

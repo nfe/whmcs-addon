@@ -106,7 +106,6 @@ function NFEioServiceInvoices_output($vars)
     include_once __DIR__ . DS . 'Loader.php';
     new \NFEioServiceInvoices\Loader();
     \NFEioServiceInvoices\Addon::I()->isAdmin(true);
-    \NFEioServiceInvoices\Addon::I(false, $vars);
     //exit();
 
     // Dispatch and handle request here. What follows is a demonstration of one

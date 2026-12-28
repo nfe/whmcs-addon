@@ -11,12 +11,12 @@ require_once dirname(dirname(__DIR__)) . DS . 'Loader.php';
 use NFEioServiceInvoices\CustomFields;
 use Smarty;
 use WHMCS\Database\Capsule;
-use Plasticbrain\FlashMessages\FlashMessages;
 use WHMCS\Exception;
-use WHMCSExpert\Template\Template;
 use NFEioServiceInvoices\Addon;
-use WHMCSExpert\Addon\Storage;
 use NFEioServiceInvoices\Configuration;
+use NFEioServiceInvoices\Support\FlashMessages;
+use NFEioServiceInvoices\Support\ModuleStorage;
+use NFEioServiceInvoices\Support\SmartyTemplate;
 
 
 class Controller
@@ -34,7 +34,7 @@ class Controller
     public function index($vars)
     {
         try {
-            $template = new Template(Addon::getModuleTemplatesDir());
+            $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
             $assetsURL = Addon::I()->getAssetsURL();
             $msg = new FlashMessages();
             $config = new \NFEioServiceInvoices\Configuration();
@@ -70,7 +70,7 @@ class Controller
     public function associateClients($vars)
     {
         $msg = new FlashMessages();
-        $template = new Template(Addon::getModuleTemplatesDir());
+        $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
         $companyRepository = new \NFEioServiceInvoices\Models\Company\Repository();
         $clientCompanyRepository = new \NFEioServiceInvoices\Models\ClientCompany\Repository();
         $assetsURL = Addon::I()->getAssetsURL();
@@ -439,7 +439,7 @@ class Controller
     {
         try {
             $msg = new FlashMessages();
-            $template = new Template(Addon::getModuleTemplatesDir());
+            $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
             $config = new \NFEioServiceInvoices\Configuration();
             $nfe = new \NFEioServiceInvoices\NFEio\Nfe();
             $companyRepository = new \NFEioServiceInvoices\Models\Company\Repository();
@@ -502,7 +502,7 @@ class Controller
         $moduleLink = $vars['modulelink'];
         $action = 'configuration';
         $config = new \NFEioServiceInvoices\Configuration();
-        $storage = new \WHMCSExpert\Addon\Storage($config->getStorageKey());
+        $storage = new ModuleStorage($config->getStorageKey());
         $post = isset($_POST) ? $_POST : null;
 
         // campos para atualização conforme post realizado
@@ -632,7 +632,7 @@ class Controller
 
         try {
             $msg = new FlashMessages();
-            $template = new Template(Addon::getModuleTemplatesDir());
+            $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
             $config = new \NFEioServiceInvoices\Configuration();
             $servicesCodeRepo = new \NFEioServiceInvoices\Models\ProductCode\Repository();
             $companyRepository = new \NFEioServiceInvoices\Models\Company\Repository();
@@ -776,7 +776,7 @@ class Controller
     {
         try {
             $msg = new FlashMessages();
-            $template = new Template(Addon::getModuleTemplatesDir());
+            $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
             $config = new \NFEioServiceInvoices\Configuration();
             $servicesCodeRepo = new \NFEioServiceInvoices\Models\ProductCode\Repository();
             $aliquotsRepo = new \NFEioServiceInvoices\Models\Aliquots\Repository();
@@ -1146,7 +1146,7 @@ class Controller
     {
         try {
             Addon::I()->isAdmin(true);
-            $template = new Template(Addon::getModuleTemplatesDir());
+            $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
             $assetsURL = Addon::I()->getAssetsURL();
             $msg = new FlashMessages();
 
@@ -1165,7 +1165,7 @@ class Controller
     public function about($vars)
     {
         Addon::I()->isAdmin(true);
-        $template = new Template(Addon::getModuleTemplatesDir());
+        $template = new SmartyTemplate(Addon::getModuleTemplatesDir());
         $assetsURL = Addon::I()->getAssetsURL();
         $msg = new FlashMessages();
 
@@ -1175,7 +1175,7 @@ class Controller
 
         // Recuperar dados do webhook do Storage
         $config = new Configuration();
-        $storage = new Storage($config->getStorageKey());
+        $storage = new ModuleStorage($config->getStorageKey());
         $webhookId = $storage->get('webhook_id');
         $webhookSecret = $storage->get('webhook_secret');
         $lastVerified = $storage->get('webhook_last_verified_at');
@@ -1233,7 +1233,7 @@ class Controller
         Addon::I()->isAdmin(true);
 
         $config = new Configuration();
-        $storage = new Storage($config->getStorageKey());
+        $storage = new ModuleStorage($config->getStorageKey());
         $msg = new FlashMessages();
         $redirectUrl = $vars['modulelink'] . '&action=about';
 

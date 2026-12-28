@@ -16,12 +16,12 @@ class AdminInvoicesControlsOutput
     public function run()
     {
         $whmcs = \WHMCS\Application::getInstance();
-        $template = new \WHMCSExpert\Template\Template(\NFEioServiceInvoices\Addon::getModuleTemplatesDir());
+        $template = new \NFEioServiceInvoices\Support\SmartyTemplate(\NFEioServiceInvoices\Addon::getModuleTemplatesDir());
         $post = $_POST;
         $request = $post['nfeiosi'];
-        $msg = new \Plasticbrain\FlashMessages\FlashMessages();
+        $msg = new \NFEioServiceInvoices\Support\FlashMessages();
         $config = new \NFEioServiceInvoices\Configuration();
-        $storage = new \WHMCSExpert\Addon\Storage($config->getStorageKey());
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($config->getStorageKey());
         $serviceInvoicesRepo = new \NFEioServiceInvoices\Models\ServiceInvoices\Repository();
         $nfe = new \NFEioServiceInvoices\NFEio\Nfe();
         $totalServiceInvoices = $serviceInvoicesRepo->getTotalById($this->invoiceId);

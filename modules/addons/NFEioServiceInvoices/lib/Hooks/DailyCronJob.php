@@ -35,7 +35,7 @@ class DailyCronJob
 
     public function run()
     {
-        $storage = new \WHMCSExpert\Addon\Storage($this->config->getStorageKey());
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($this->config->getStorageKey());
         $serviceInvoicesTable = $this->serviceInvoicesRepo->tableName();
         $issueNfAfter = $storage->get('issue_note_after');
 

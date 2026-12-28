@@ -2,15 +2,11 @@
 
 namespace NFEioServiceInvoices;
 
-use Plasticbrain\FlashMessages\FlashMessages;
+use NFEioServiceInvoices\Support\FlashMessages;
 
-final class Configuration extends \WHMCSExpert\mtLibs\process\AbstractConfiguration
+final class Configuration
 {
-    public $debug = false;
-
     public $systemName = 'NFEioServiceInvoices';
-
-    public $moduleName = 'NFEioServiceInvoices';
 
     public $name = 'NFE.io NFSe';
 
@@ -18,26 +14,48 @@ final class Configuration extends \WHMCSExpert\mtLibs\process\AbstractConfigurat
 
     public $description = 'Módulo NFE.io para Notas Fiscais de Serviços';
 
-    public $clientAreaName = 'Notas Fiscais';
-
-    private $encryptHash = '';
-
     public $version = '3.4.0';
-
-    public $tablePrefix = 'mod_nfeio_si_';
 
     public $storageKey = 'NFEioServiceInvoices';
 
-    public function __construct()
+    /**
+     * @return string
+     */
+    public function getName()
     {
-        $this->setStorageKey($this->storageKey);
-        $this->setModuleName($this->moduleName);
-        $this->setSystemName($this->systemName);
-        $this->setName($this->name);
-        $this->setDescription($this->description);
-        $this->setClientAreaName($this->clientAreaName);
-        $this->setVersion($this->version);
-        $this->setTablePrefix($this->tablePrefix);
+        return $this->name;
+    }
+
+    /**
+     * @return string
+     */
+    public function getDescription()
+    {
+        return $this->description;
+    }
+
+    /**
+     * @return string
+     */
+    public function getAuthor()
+    {
+        return $this->author;
+    }
+
+    /**
+     * @return string
+     */
+    public function getVersion()
+    {
+        return $this->version;
+    }
+
+    /**
+     * @return string valor da coluna module em tbladdonmodules
+     */
+    public function getStorageKey()
+    {
+        return $this->storageKey;
     }
 
     /**

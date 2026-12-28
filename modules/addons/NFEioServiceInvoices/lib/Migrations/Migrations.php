@@ -4,8 +4,8 @@ namespace NFEioServiceInvoices\Migrations;
 
 use NFEioServiceInvoices\Configuration;
 use NFEioServiceInvoices\Helpers\Versions;
+use NFEioServiceInvoices\Support\ModuleStorage;
 use WHMCS\Database\Capsule;
-use WHMCSExpert\Addon\Storage;
 
 class Migrations
 {
@@ -21,7 +21,7 @@ class Migrations
         if (Versions::hasOldNfeioModule()) {
             $moduleConfigurationRepo = new \NFEioServiceInvoices\Models\ModuleConfiguration\Repository();
             $config = new Configuration();
-            $storage = new Storage($config->getStorageKey());
+            $storage = new ModuleStorage($config->getStorageKey());
 
             try {
                 // seleciona os antigos registros de configuração

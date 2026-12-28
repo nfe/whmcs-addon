@@ -12,7 +12,7 @@ use Illuminate\Database\Capsule\Manager as Capsule;
  * @version 3.0
  * @author Mimir Tech https://github.com/mimirtechco
  */
-class Repository extends \WHMCSExpert\mtLibs\models\Repository
+class Repository implements \NFEioServiceInvoices\Models\RepositoryInterface
 {
     public $tableName = 'tbladdonmodules';
 
@@ -388,11 +388,6 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
         return $fields;
     }
 
-    public function getModelClass()
-    {
-        return __NAMESPACE__ . '\Repository';
-    }
-
     public function fieldDeclaration()
     {
         return $this->fieldDeclaration;
@@ -413,7 +408,7 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
         $functions = new \NFEioServiceInvoices\Legacy\Functions();
         $config = new \NFEioServiceInvoices\Configuration();
         $storageKey = $config->getStorageKey();
-        $storage = new \WHMCSExpert\Addon\Storage($storageKey);
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($storageKey);
 
         // inicia valores para chave issue_note_conditions
         $storage->set('issue_note_conditions', $this->serviceInvoicesIssueConditions);

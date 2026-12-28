@@ -3,7 +3,6 @@
 namespace NFEioServiceInvoices;
 
 use WHMCS\Database\Capsule;
-use WHMCSExpert as main;
 use NFEioServiceInvoices\Configuration;
 
 /**
@@ -11,9 +10,66 @@ use NFEioServiceInvoices\Configuration;
  *
  * @SuppressWarnings(PHPMD)
  */
-// phpcs:ignore Generic.Files.LineLength.TooLong
-class Addon extends \WHMCSExpert\mtLibs\process\AbstractMainDriver
+class Addon
 {
+    /**
+     * @var Addon|null
+     */
+    private static $instance;
+
+    /**
+     * @var Configuration
+     */
+    private $configuration;
+
+    /**
+     * @var bool indica se a execução atual é da área administrativa
+     */
+    private $isAdmin = false;
+
+    private function __construct()
+    {
+        $this->configuration = new Configuration();
+    }
+
+    /**
+     * Retorna a instância única do módulo.
+     *
+     * @param  bool $force descarta a instância atual e cria outra
+     * @return Addon
+     */
+    public static function I($force = false)
+    {
+        if (self::$instance === null || $force) {
+            self::$instance = new self();
+        }
+
+        return self::$instance;
+    }
+
+    /**
+     * @return Configuration
+     */
+    public function configuration()
+    {
+        return $this->configuration;
+    }
+
+    /**
+     * Informa se a execução atual é da área administrativa. Com argumento, define antes de informar.
+     *
+     * @param  bool|null $status
+     * @return bool
+     */
+    public function isAdmin($status = null)
+    {
+        if ($status !== null) {
+            $this->isAdmin = $status;
+        }
+
+        return $this->isAdmin;
+    }
+
     public function loadAddonData()
     {
 
@@ -99,16 +155,6 @@ class Addon extends \WHMCSExpert\mtLibs\process\AbstractMainDriver
         }
     }
 
-    public function getType()
-    {
-        return 'addon';
-    }
-
-    public static function getMainDIR()
-    {
-        return __DIR__;
-    }
-
     public static function getUrl($page = null, $action = null, $params = array())
     {
         if (self::I()->isAdmin()) {
@@ -176,7 +222,7 @@ class Addon extends \WHMCSExpert\mtLibs\process\AbstractMainDriver
     {
         $path = '/modules/addons/' . self::I()->configuration()->systemName . '/';
 
-        return main\Helper\Helper::getPathUrl($path);
+        return self::getSystemUrl($path);
     }
 
     public static function getCallBackPath()
@@ -184,7 +230,18 @@ class Addon extends \WHMCSExpert\mtLibs\process\AbstractMainDriver
         $callBackFile = '/callback.php';
         $path = '/modules/addons/' . self::I()->configuration()->systemName . $callBackFile;
 
-        return main\Helper\Helper::getPathUrl($path);
+        return self::getSystemUrl($path);
+    }
+
+    /**
+     * Monta a URL absoluta de um caminho da instalação do WHMCS.
+     *
+     * @param  string $path
+     * @return string
+     */
+    private static function getSystemUrl($path)
+    {
+        return rtrim($GLOBALS['CONFIG']['SystemURL'], '/') . '/' . ltrim($path, '/');
     }
 
     public static function config()

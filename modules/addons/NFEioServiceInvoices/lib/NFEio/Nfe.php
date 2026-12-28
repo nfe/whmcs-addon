@@ -38,7 +38,7 @@ class Nfe
      */
     private $moduleConfig;
     /**
-     * @var \WHMCSExpert\Addon\Storage
+     * @var \NFEioServiceInvoices\Support\ModuleStorage
      */
     private $storage;
     /**
@@ -57,7 +57,7 @@ class Nfe
         $this->serviceInvoicesRepo = new \NFEioServiceInvoices\Models\ServiceInvoices\Repository();
         $this->serviceInvoicesTable = $this->serviceInvoicesRepo->tableName();
         $this->moduleConfig = new \NFEioServiceInvoices\Configuration();
-        $this->storage = new \WHMCSExpert\Addon\Storage($this->moduleConfig->getStorageKey());
+        $this->storage = new \NFEioServiceInvoices\Support\ModuleStorage($this->moduleConfig->getStorageKey());
         $this->legacyFunctions = new \NFEioServiceInvoices\Legacy\Functions();
         $this->aliquotsRepo = new \NFEioServiceInvoices\Models\Aliquots\Repository();
     }
