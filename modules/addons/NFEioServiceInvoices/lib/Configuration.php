@@ -14,7 +14,7 @@ final class Configuration
 
     public $description = 'Módulo NFE.io para Notas Fiscais de Serviços';
 
-    public $version = '3.4.0';
+    public $version = '3.4.1';
 
     public $storageKey = 'NFEioServiceInvoices';
 
