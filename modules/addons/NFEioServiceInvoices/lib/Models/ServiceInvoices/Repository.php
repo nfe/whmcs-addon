@@ -13,7 +13,7 @@ use NFEioServiceInvoices\Helpers\Timestamp;
  * @since 2.0
  * @author Mimir Tech https://github.com/mimirtechco
  */
-class Repository extends \WHMCSExpert\mtLibs\models\Repository
+class Repository implements \NFEioServiceInvoices\Models\RepositoryInterface
 {
     public $tableName = 'mod_nfeio_si_serviceinvoices';
     public $fieldDeclaration = array(
@@ -65,11 +65,6 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
     public function getLimit()
     {
         return $this->_limit;
-    }
-
-    public function getModelClass()
-    {
-        return __NAMESPACE__ . '\Repository';
     }
 
     public function fieldDeclaration()

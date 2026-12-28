@@ -12,7 +12,7 @@ use WHMCS\Database\Capsule;
  * @version 2.0
  * @author Mimir Tech https://github.com/mimirtechco
  */
-class Repository extends \WHMCSExpert\mtLibs\models\Repository
+class Repository implements \NFEioServiceInvoices\Models\RepositoryInterface
 {
     public $tableName = 'mod_nfeio_si_custom_configs';
     public $fieldDeclaration = array(
@@ -29,11 +29,6 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
     public function fieldDeclaration()
     {
         return $this->fieldDeclaration;
-    }
-
-    public function getModelClass()
-    {
-        return __NAMESPACE__ . '\Repository';
     }
 
     public function get()

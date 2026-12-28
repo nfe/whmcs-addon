@@ -15,7 +15,7 @@ use WHMCS\Database\Capsule;
  * @version 3.0
  * @author Andre Kutianski <andre@mimirtech.co>
  */
-class Repository extends \WHMCSExpert\mtLibs\models\Repository
+class Repository implements \NFEioServiceInvoices\Models\RepositoryInterface
 {
     public $tableName = 'mod_nfeio_si_clients_companies';
     public $fieldDeclaration = array(
@@ -25,11 +25,6 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
         'created_at',
         'updated_at',
     );
-
-    public function getModelClass()
-    {
-        return __NAMESPACE__ . '\Repository';
-    }
 
     public function fieldDeclaration()
     {

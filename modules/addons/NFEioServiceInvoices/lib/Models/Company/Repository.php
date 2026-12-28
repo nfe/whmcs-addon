@@ -13,7 +13,7 @@ namespace NFEioServiceInvoices\Models\Company;
  * @version 3.0
  * @author Mimir Tech https://github.com/mimirtechco
  */
-class Repository extends \WHMCSExpert\mtLibs\models\Repository
+class Repository implements \NFEioServiceInvoices\Models\RepositoryInterface
 {
     public $tableName = 'mod_nfeio_si_companies';
 
@@ -36,11 +36,6 @@ class Repository extends \WHMCSExpert\mtLibs\models\Repository
     );
 
     protected $_limit = 10;
-
-    public function getModelClass()
-    {
-        return __NAMESPACE__ . '\Repository';
-    }
 
     public function fieldDeclaration()
     {

@@ -16,7 +16,7 @@ class InvoicePaid
     public function run()
     {
         $nfe = new \NFEioServiceInvoices\NFEio\Nfe();
-        $storage = new \WHMCSExpert\Addon\Storage($this->config->getStorageKey());
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($this->config->getStorageKey());
         $invoiceData = \WHMCS\Billing\Invoice::find($this->invoiceId);
         $invoiceStatus = $invoiceData->status;
         // o critério usa o subtotal (itens antes do crédito): crédito é forma de pagamento,

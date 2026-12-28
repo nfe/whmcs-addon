@@ -27,7 +27,7 @@ class InvoiceCreation
     public function run()
     {
         $nfe = new \NFEioServiceInvoices\NFEio\Nfe();
-        $storage = new \WHMCSExpert\Addon\Storage($this->config->getStorageKey());
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($this->config->getStorageKey());
         $invoiceData = \WHMCS\Billing\Invoice::find($this->invoiceId);
         $userId = $invoiceData->userid;
         $clientRepository = new \NFEioServiceInvoices\Models\ClientConfiguration\Repository();

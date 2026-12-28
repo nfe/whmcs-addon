@@ -45,7 +45,7 @@ class Invoices
     public static function generateNfServiceDescription($invoiceId, $description)
     {
         $config = new \NFEioServiceInvoices\Configuration();
-        $storage = new \WHMCSExpert\Addon\Storage($config->getStorageKey());
+        $storage = new \NFEioServiceInvoices\Support\ModuleStorage($config->getStorageKey());
         $invoiceDetails = $storage->get('InvoiceDetails');
         $additionalDescription = $storage->get('descCustom');
         $invoiceUrl = (bool) $storage->get('send_invoice_url');

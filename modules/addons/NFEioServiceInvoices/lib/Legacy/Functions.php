@@ -5,7 +5,7 @@ namespace NFEioServiceInvoices\Legacy;
 use WHMCS\Database\Capsule;
 use NFEioServiceInvoices\Addon;
 use NFEioServiceInvoices\Helpers\Validations;
-use WHMCSExpert\Addon\Storage;
+use NFEioServiceInvoices\Support\ModuleStorage;
 
 class Functions
 {
@@ -153,7 +153,7 @@ class Functions
         $webhook_url = Addon::getCallBackPath();
         $webhook_id = $this->gnfe_config('webhook_id');
         $_storageKey = Addon::I()->configuration()->storageKey;
-        $storage = new Storage($_storageKey);
+        $storage = new ModuleStorage($_storageKey);
         $nfeio = new \NFEioServiceInvoices\NFEio\Nfe();
 
 

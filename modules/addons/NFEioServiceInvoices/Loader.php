@@ -2,8 +2,6 @@
 
 namespace NFEioServiceInvoices;
 
-use WHMCSExpert as main;
-
 if (!defined('DS')) {
     define('DS', DIRECTORY_SEPARATOR);
 }
@@ -70,7 +68,6 @@ if (!class_exists(__NAMESPACE__ . '\Loader')) {
          *
          * @param  string $className
          * @return bool
-         * @throws main\mgLibs\exceptions\base
          * @throws \Exception
          */
         public static function loader($className)
@@ -95,8 +92,6 @@ if (!class_exists(__NAMESPACE__ . '\Loader')) {
 
             $foundFile = false;
 
-            $error = array();
-
             foreach (self::$availableDirs as $dir) {
                 $tmp = $dir . $fileName;
 
@@ -113,16 +108,7 @@ if (!class_exists(__NAMESPACE__ . '\Loader')) {
                 include_once $foundFile;
 
                 if (!class_exists(__NAMESPACE__ . $originClassName) && !interface_exists(__NAMESPACE__ . $originClassName)) {
-                    $error['message'] = 'Unable to find class:' . $originClassName . ' in file:' . $foundFile;
-                    $error['code'] = main\mtLibs\exceptions\Codes::MISING_FILE_CLASS;
-                }
-            }
-
-            if ($error) {
-                if (class_exists(__NAMESPACE__ . '\mtLibs\exceptions\Base', false)) {
-                    throw new main\mtLibs\exceptions\Base($error['message'], $error['code']);
-                } else {
-                    throw new \Exception($error['message'], $error['code']);
+                    throw new \Exception('Unable to find class:' . $originClassName . ' in file:' . $foundFile, 1);
                 }
             }
             return true;

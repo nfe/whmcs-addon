@@ -1,3 +1,31 @@
+## v3.4.1
+Esta versão corrige um conflito de bibliotecas. Com o módulo ativo, as chamadas HTTP do próprio WHMCS 9 que terminavam em erro paravam com um erro fatal. Atualização recomendada para quem usa o WHMCS 9.
+
+### Correções
+#### O módulo não substitui mais a biblioteca PSR-7 do WHMCS ([#212](https://github.com/nfe/whmcs-addon/issues/212))
+O pacote do módulo trazia as bibliotecas `guzzlehttp/psr7` 1.9.1, `psr/http-message` 1.1 e `ralouphie/getallheaders`, que o módulo não usava. Elas tinham prioridade sobre as do WHMCS.
+
+O WHMCS 9 usa o `guzzlehttp/psr7` 2.8.0. Com a versão antiga no lugar, toda chamada feita com o Guzzle do WHMCS que terminava em erro (falha de conexão, tempo esgotado ou resposta 4xx/5xx) parava com um erro fatal, em vez de seguir o tratamento de erro do WHMCS:
+
+`Call to undefined method GuzzleHttp\Psr7\Utils::redactUserInfo()`
+
+O problema podia atingir qualquer rotina do WHMCS que use o Guzzle, como a importação de e-mails no cron. As três bibliotecas saíram do pacote, e o WHMCS volta a usar as dele.
+
+### Melhorias
+- O módulo deixa de depender dos pacotes `whmcsexpert/whmcsexpert` e `plasticbrain/php-flash-messages`. A leitura e a gravação das configurações, a montagem das telas e os avisos da área administrativa passam a usar código próprio, com o mesmo comportamento.
+
+### Notas sobre Atualização e Migração
+- Em relação à 3.4.0, não há mudança no banco de dados, nas configurações, no webhook nem nas regras de emissão.
+- **Troque a pasta do módulo de uma só vez.** Enquanto os arquivos estão incompletos, o WHMCS pode parar com erro, e uma fatura gerada ou paga pode ficar sem nota. Por isso, não apague a pasta atual antes do envio:
+  1. Envie a pasta `NFEioServiceInvoices` nova para um lugar temporário, fora de `modules/addons`.
+  2. Com o envio completo, mova a pasta atual para fora de `modules/addons` e ponha a nova no lugar dela.
+  3. Acesse **Opções → Módulos Addon → NFE.io NFSe** e clique em **Salvar Alterações**. Se a sua versão é anterior à 3.3.0, faça isso logo depois da troca: até esse passo, as faturas geradas ou pagas ficam sem nota.
+
+  O passo a passo completo está em [Atualização](https://nfe.io/docs/plugins/whmcs/atualizacao/).
+- Se você já usa a 3.4.0 e prefere sobrescrever os arquivos, envie primeiro a pasta `lib/Support` e o arquivo `lib/Models/RepositoryInterface.php`, que são novos. Depois, envie o restante, com a pasta `lib/vendor` por último. As pastas `guzzlehttp`, `plasticbrain`, `psr`, `ralouphie` e `whmcsexpert` que sobrarem em `lib/vendor` ficam sem uso e podem ser apagadas. Se a sua versão é anterior à 3.4.0, use a troca da pasta: ela não mistura arquivos de versões diferentes.
+- Atualize em um horário de pouco movimento, fora da execução do cron. No fim, confira as faturas geradas ou pagas durante a troca. Se alguma ficou sem nota, use "Emitir Nota Fiscal" na tela da fatura.
+- Para voltar atrás, ponha a pasta anterior de volta no lugar. Se você sobrescreveu os arquivos, reinstale a versão anterior, com a pasta `lib/vendor` primeiro.
+
 ## v3.4.0
 Esta versão deixa de emitir NFS-e para as faturas de Mass Pay (pagamento em massa) e de Adicionar Fundos, que geravam nota em duplicidade com as faturas de serviço. É uma mudança de comportamento fiscal: leia as notas de atualização antes de atualizar.
 
