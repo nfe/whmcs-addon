@@ -1,0 +1,32 @@
+name: Pacote
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Confere o composer.json e o composer.lock
+        run: composer validate --no-check-publish
+
+      # As versões são as que o WHMCS 9.0.9 embarca, mesmo que tenham aviso de segurança.
+      - name: Instala as bibliotecas do WHMCS
+        env:
+          COMPOSER_NO_SECURITY_BLOCKING: 1
+        run: |
+          mkdir "$RUNNER_TEMP/whmcs"
+          composer require --working-dir="$RUNNER_TEMP/whmcs" --no-interaction --no-progress \
+            guzzlehttp/guzzle:7.9.3 guzzlehttp/psr7:2.8.0 psr/http-message:1.1
+
+      - name: Verifica o vendor do módulo
+        run: php .github/scripts/verificar-pacote.php "$RUNNER_TEMP/whmcs/vendor/autoload.php"
